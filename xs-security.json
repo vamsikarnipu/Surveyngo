@@ -1,0 +1,43 @@
+{
+  "xsappname": "NGOSURVEY",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.admin1",
+      "description": "Administrator 1 access"
+    },
+    {
+      "name": "$XSAPPNAME.admin2",
+      "description": "Administrator 2 access"
+    },
+    {
+      "name": "$XSAPPNAME.writer",
+      "description": "Data entry access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Admin1",
+      "description": "Administrator Role 1",
+      "scope-references": [
+        "$XSAPPNAME.admin1"
+      ]
+    },
+    {
+      "name": "Admin2",
+      "description": "Administrator Role 2",
+      "scope-references": [
+        "$XSAPPNAME.admin2"
+      ]
+    },
+    {
+      "name": "Writer",
+      "description": "Data Entry Role",
+      "scope-references": [
+        "$XSAPPNAME.writer"
+      ]
+    }
+  ],
+  "attributes": [],
+  "authorities-inheritance": false
+}

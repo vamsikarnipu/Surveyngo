@@ -1,0 +1,128 @@
+<mvc:View
+    controllerName="project1.controller.Test"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+  <Page title="Displaced Community Registration">
+  <Button press="onDash" text="DASHBOARD"></Button>
+    <content>
+      <form:SimpleForm
+          editable="true"
+          layout="ResponsiveGridLayout"
+          labelSpanXL="3"
+          labelSpanL="3"
+          labelSpanM="4"
+          labelSpanS="12"
+          adjustLabelSpan="false"
+          emptySpanXL="0"
+          emptySpanL="0"
+          emptySpanM="0"
+          emptySpanS="0"
+          columnsXL="1"
+          columnsL="1"
+          columnsM="1"
+          singleContainerFullSize="true"
+          class="sapUiContentPadding">
+
+        <!-- Personal -->
+        <Label text="Full Name" required="true"/>
+        <Input id="fullName" placeholder="Enter full name" required="true"/>
+
+        <Label text="Gender" />
+        <Select id="gender" selectedKey="">
+          <core:Item key="Male" text="Male" />
+          <core:Item key="Female" text="Female" />
+          <core:Item key="Other" text="Other" />
+        </Select>
+
+        <Label text="Age" required="true"/>
+        <Input id="age" type="Number" placeholder="Enter age (15-60)" required="true"/>
+
+        <Label text="Marital Status" />
+        <Select id="maritalStatus" selectedKey="">
+          <core:Item key="Single" text="Single" />
+          <core:Item key="Married" text="Married" />
+          <core:Item key="Widowed" text="Widowed" />
+          <core:Item key="Divorced" text="Divorced" />
+        </Select>
+
+        <Label text="Family Members (count)" required="true"/>
+        <Input id="familyMembers" type="Number" placeholder="Number of family members" required="true"/>
+
+        <!-- Location & Contact -->
+        <Label text="City (Current)" required="true"/>
+        <Select id="city" selectedKey="" required="true">
+          <core:Item key="Dhaka" text="Dhaka" />
+          <core:Item key="Chittagong" text="Chittagong" />
+          <core:Item key="Khulna" text="Khulna" />
+          <core:Item key="Sylhet" text="Sylhet" />
+          <core:Item key="Rajshahi" text="Rajshahi" />
+          <core:Item key="Barisal" text="Barisal" />
+          <core:Item key="Rangpur" text="Rangpur" />
+          <core:Item key="Other" text="Other" />
+        </Select>
+
+        <Label text="Current Address" required="true"/>
+        <TextArea id="currentAddress" rows="3" placeholder="Enter current address" required="true"/>
+
+        <Label text="Contact Number" />
+        <Input id="contactNumber" type="Tel" placeholder="+880xxxxxxxxxx" />
+
+        <Label text="Emergency Contact Name" />
+        <Input id="emergencyName" placeholder="Enter emergency contact name" />
+
+        <Label text="Emergency Contact Number" />
+        <Input id="emergencyNumber" type="Tel" placeholder="+880xxxxxxxxxx" />
+
+        <!-- Identity & Livelihood -->
+        <Label text="National ID / Refugee ID" />
+        <Input id="idNumber" placeholder="Enter ID number (if any)" />
+
+        <Label text="Occupation" />
+        <Input id="occupation" placeholder="Enter current occupation" />
+
+        <Label text="Monthly Income (BDT)" />
+        <Input id="income" type="Number" placeholder="Monthly household income" />
+
+        <Label text="Education Level" />
+        <Select id="education">
+          <core:Item key="None" text="No Formal Education" />
+          <core:Item key="Primary" text="Primary" />
+          <core:Item key="Secondary" text="Secondary" />
+          <core:Item key="Higher" text="Higher Secondary" />
+          <core:Item key="Graduate" text="Graduate" />
+          <core:Item key="Postgraduate" text="Postgraduate" />
+        </Select>
+
+        <!-- Health, skills, needs -->
+        <Label text="Health Conditions (if any)" />
+        <TextArea id="health" rows="3" placeholder="Describe chronic illnesses or disabilities" />
+
+        <Label text="Skills / Training (comma separated)" required="true"/>
+        <Input id="skills" placeholder="e.g., tailoring, carpentry, teaching" required="true"/>
+
+        <Label text="Assistance Required" required="true"/>
+        <MultiComboBox id="assistance" required="true">
+          <core:Item key="Shelter" text="Shelter" />
+          <core:Item key="Food" text="Food" />
+          <core:Item key="Medical" text="Medical" />
+          <core:Item key="Job" text="Job Assistance" />
+          <core:Item key="Education" text="Education Support" />
+          <core:Item key="Legal" text="Legal Aid" />
+          <core:Item key="Other" text="Other" />
+        </MultiComboBox>
+
+        <!-- Consent -->
+        <HBox>
+          <CheckBox id="consentChk" selected="false" required="true"/>
+          <Label text="I consent to the collection and use of my data for the stated purposes." required="true"/>
+        </HBox>
+
+        <!-- Actions -->
+        <Button text="Submit" type="Emphasized" press="onSubmit" />
+      </form:SimpleForm>
+    </content>
+  </Page>
+</mvc:View>

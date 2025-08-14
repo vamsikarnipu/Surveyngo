@@ -1,0 +1,124 @@
+_schema-version: 3.3.0
+ID: NGOSURVEY
+description: A simple CAP project.
+version: 1.0.0
+
+modules:
+  - name: NGOSURVEY-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: NGOSURVEY-auth
+      - name: NGOSURVEY-db
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+
+  - name: NGOSURVEY-db-deployer
+    type: hdb
+    path: gen/db
+    requires:
+      - name: NGOSURVEY-db
+    parameters:
+      buildpack: nodejs_buildpack
+
+  - name: NGOSURVEY
+    type: approuter.nodejs
+    path: app/router
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          forwardAuthToken: true
+          name: srv-api
+          url: ~{srv-url}
+      - name: NGOSURVEY-auth
+      - name: NGOSURVEY-destination-service
+        group: destinations
+        properties:
+          forwardAuthToken: false
+          name: ui5
+          url: https://ui5.sap.com
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+    parameters:
+      disk-quota: 256M
+      keep-existing-routes: true
+      memory: 256M
+
+  - name: NGOSURVEY-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: NGOSURVEY-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+
+resources:
+  - name: NGOSURVEY-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: NGOSURVEY-${org}-${space}
+        oauth2-configuration:
+          redirect-uris:
+            - https://*~{app-api/app-uri}/**
+    requires:
+      - name: app-api
+
+  - name: NGOSURVEY-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: NGOSURVEY-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: NGOSURVEY-html5-service
+      service-plan: app-host
+
+  - name: NGOSURVEY-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-name: NGOSURVEY-destination-service
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: false
+        version: 1.0.0
+        init_data:
+          instance:
+            existing_destinations_policy: update
+            destinations:
+              - Name: ui5
+                Type: HTTP
+                URL: https://ui5.sap.com
+                ProxyType: Internet
+                Authentication: NoAuthentication
+
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

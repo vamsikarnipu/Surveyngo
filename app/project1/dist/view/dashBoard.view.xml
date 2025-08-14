@@ -1,0 +1,63 @@
+<mvc:View
+  controllerName="project1.controller.dashBoard"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page title="Registered Persons">
+    <content>
+      <Table id="personTable" items="{/Person}" inset="false">
+        <headerToolbar>
+          <Toolbar>
+            <Title text="Person Records" level="H2"/>
+          </Toolbar>
+        </headerToolbar>
+
+        <columns>
+          <Column><Text text="Name"/></Column>
+          <Column><Text text="Age"/></Column>
+          <Column><Text text="Gender"/></Column>
+          <Column><Text text="Marital Status"/></Column>
+          <Column><Text text="Family Members"/></Column>
+          <Column><Text text="City"/></Column>
+          <Column><Text text="Address"/></Column>
+          <Column><Text text="Contact"/></Column>
+          <Column><Text text="Emergency Name"/></Column>
+          <Column><Text text="Emergency Number"/></Column>
+          <Column><Text text="National ID"/></Column>
+          <Column><Text text="Occupation"/></Column>
+          <Column><Text text="Income"/></Column>
+          <Column><Text text="Education"/></Column>
+          <Column><Text text="Health Conditions"/></Column>
+          <Column><Text text="Skills"/></Column>
+          <Column><Text text="Assistance Required"/></Column>
+        </columns>
+
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{name}"/>
+              <Text text="{age}"/>
+              <Text text="{gender}"/>
+              <Text text="{maritalStatus}"/>
+              <Text text="{familyMembers}"/>
+              <Text text="{city}"/>
+              <Text text="{currentAddress}"/>
+              <Text text="{contactNumber}"/>
+              <Text text="{emergencyContactName}"/>
+              <Text text="{emergencyContactNumber}"/>
+              <Text text="{nationalId}"/>
+              <Text text="{occupation}"/>
+              <Text text="{monthlyIncome}"/>
+              <Text text="{educationLevel}"/>
+              <Text text="{healthConditions}"/>
+              <Text text="{skills}"/>
+              <Text text="{assistanceRequired}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>
